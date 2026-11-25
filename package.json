@@ -1,0 +1,29 @@
+{
+  "name": "realtime-track",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
+    "test": "node scripts/test-task.mjs",
+    "task": "node scripts/test-task.mjs",
+    "typecheck": "node scripts/typecheck-task.mjs",
+    "vitest": "vitest run",
+    "db:up": "docker compose up -d"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "redis": "^6.4.0",
+    "ws": "^8.23.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.3",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}

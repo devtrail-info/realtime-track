@@ -1,0 +1,12 @@
+# Local Redis for tasks marked "Needs Docker: yes" (scaling real-time across servers). Start it with `npm run db:up`.
+# Odd host port so a local Redis install doesn't clash (the same port as express-track and redis-track).
+services:
+  redis:
+    image: redis:8-alpine
+    ports:
+      - '6380:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 30
